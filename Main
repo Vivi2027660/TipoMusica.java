@@ -1,0 +1,77 @@
+import java.util.Scanner;
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Scanner sc = new Scanner(System.in);
+
+        String[] generos = {
+                "Rock",
+                "Pop",
+                "Reggaeton",
+                "Salsa",
+                "Electronica"
+        };
+
+        int[] votos = new int[generos.length];
+
+        System.out.println("=== SISTEMA DE VOTACIÓN MUSICAL ===");
+        System.out.println("Califica cada género de 1 a 5.\n");
+
+        for (int i = 0; i < generos.length; i++) {
+            int voto;
+
+            do {
+                System.out.print("Ingresa tu calificación para " + generos[i] + " (1 a 5): ");
+                voto = sc.nextInt();
+
+                if (voto < 1 || voto > 5) {
+                    System.out.println("Error: la calificación debe ser entre 1 y 5.");
+                }
+
+            } while (voto < 1 || voto > 5);
+
+            votos[i] = voto;
+        }
+
+        int maxVoto = votos[0];
+        int indiceFavorito = 0;
+
+        for (int i = 1; i < votos.length; i++) {
+            if (votos[i] > maxVoto) {
+                maxVoto = votos[i];
+                indiceFavorito = i;
+            }
+        }
+
+        String favorito = generos[indiceFavorito];
+
+        System.out.println("\nTu género favorito es: " + favorito);
+
+        int menorDistancia = Integer.MAX_VALUE;
+        int indiceCercano = -1;
+
+        System.out.println("\n=== Distancias ===");
+        for (int i = 0; i < generos.length; i++) {
+            if (i != indiceFavorito) {
+                int distancia = Math.abs(votos[indiceFavorito] - votos[i]);
+                System.out.println("Distancia entre " + favorito + " y " + generos[i] + ": " + distancia);
+
+                if (distancia < menorDistancia) {
+                    menorDistancia = distancia;
+                    indiceCercano = i;
+                }
+            }
+        }
+
+        System.out.println("\n=== PERFIL MUSICAL ===");
+        System.out.println("Perteneces al género: " + favorito);
+
+        if (indiceCercano != -1) {
+            System.out.println("También te gusta un género cercano: " + generos[indiceCercano]);
+        }
+
+        sc.close();
+    }
+}
